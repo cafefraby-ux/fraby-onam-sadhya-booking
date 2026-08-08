@@ -1,0 +1,602 @@
+<!-- Cafe Fraby — Onam Sadhya Booking -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+<style>
+  :root{
+    --cream:#FBF2DD;
+    --card:#FFFDF6;
+    --green-deep:#123821;
+    --green:#2F6B3C;
+    --green-soft:#E4EEDD;
+    --gold:#C69A2E;
+    --gold-soft:#F1DFA8;
+    --maroon:#7A1F2B;
+    --text:#25301F;
+    --muted:#6b7160;
+    --radius:16px;
+    font-family:'Poppins',sans-serif;
+  }
+  *{box-sizing:border-box;}
+  .fraby-root{
+    background:
+      radial-gradient(circle at 10% 0%, #fff6de 0%, transparent 45%),
+      radial-gradient(circle at 95% 15%, #fdeecb 0%, transparent 40%),
+      var(--cream);
+    color:var(--text);
+    padding:28px 18px 60px;
+    min-height:100%;
+    max-width:720px;
+    margin:0 auto;
+  }
+  .top-banner{
+    text-align:center;
+    margin-bottom:22px;
+    position:relative;
+  }
+  .top-banner .eyebrow{
+    letter-spacing:.22em;
+    font-size:11px;
+    color:var(--green);
+    font-weight:600;
+    text-transform:uppercase;
+  }
+  .top-banner h1{
+    font-family:'Playfair Display',serif;
+    font-weight:800;
+    color:var(--green-deep);
+    font-size:clamp(30px,7vw,44px);
+    margin:6px 0 2px;
+    line-height:1.05;
+  }
+  .top-banner p{
+    color:var(--muted);
+    font-size:14px;
+    margin:0;
+  }
+  .pookalam{
+    display:flex;
+    justify-content:center;
+    gap:6px;
+    margin:14px 0 4px;
+  }
+  .pookalam span{
+    width:8px;height:8px;border-radius:50%;
+  }
+  .pookalam span:nth-child(1){background:var(--maroon)}
+  .pookalam span:nth-child(2){background:var(--gold)}
+  .pookalam span:nth-child(3){background:var(--green)}
+  .pookalam span:nth-child(4){background:var(--maroon)}
+  .pookalam span:nth-child(5){background:var(--gold)}
+
+  .stepper{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:6px;
+    margin:24px 0 26px;
+  }
+  .step-dot{
+    width:28px;height:28px;border-radius:50%;
+    background:var(--green-soft);
+    color:var(--green-deep);
+    font-size:12px;font-weight:700;
+    display:flex;align-items:center;justify-content:center;
+    border:2px solid transparent;
+    transition:all .25s ease;
+  }
+  .step-dot.active{background:var(--green-deep);color:#fff;border-color:var(--gold);}
+  .step-dot.done{background:var(--gold);color:#3a2c00;}
+  .step-line{width:32px;height:2px;background:var(--green-soft);}
+  .step-line.done{background:var(--gold);}
+
+  .card{
+    background:var(--card);
+    border:1px solid #eadfbf;
+    border-radius:var(--radius);
+    padding:22px 20px;
+    margin-bottom:18px;
+    box-shadow:0 4px 18px rgba(45,60,20,.06);
+  }
+  .card h2{
+    font-family:'Playfair Display',serif;
+    font-size:19px;
+    color:var(--green-deep);
+    margin:0 0 4px;
+  }
+  .card .sub{
+    font-size:12.5px;
+    color:var(--muted);
+    margin:0 0 16px;
+  }
+  label{
+    font-size:13px;
+    font-weight:600;
+    color:var(--text);
+    display:block;
+    margin-bottom:6px;
+  }
+  input[type=text], input[type=tel], textarea{
+    width:100%;
+    padding:11px 13px;
+    border-radius:10px;
+    border:1.5px solid #e2d6ae;
+    background:#fffefb;
+    font-family:'Poppins',sans-serif;
+    font-size:14px;
+    color:var(--text);
+    outline:none;
+    transition:border-color .15s;
+  }
+  input[type=text]:focus, input[type=tel]:focus, textarea:focus{border-color:var(--green);}
+  .field{margin-bottom:14px;}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+
+  .date-option{
+    border:1.5px solid #e2d6ae;
+    border-radius:12px;
+    padding:14px 16px;
+    margin-bottom:12px;
+    transition:border-color .2s, background .2s;
+  }
+  .date-option.checked{border-color:var(--green);background:var(--green-soft);}
+  .date-head{display:flex;align-items:center;gap:10px;cursor:pointer;}
+  .date-head input{width:18px;height:18px;accent-color:var(--green-deep);cursor:pointer;}
+  .date-head .dname{font-weight:700;font-size:14.5px;color:var(--green-deep);}
+  .date-head .dday{font-size:12px;color:var(--muted);}
+  .date-body{display:none;margin-top:14px;padding-top:14px;border-top:1px dashed #d8c98e;}
+  .date-option.checked .date-body{display:block;}
+
+  .qty-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;gap:10px;}
+  .qty-row .qlabel{font-size:13px;}
+  .qty-row .qlabel b{color:var(--green-deep);}
+  .qty-row .qlabel small{display:block;color:var(--muted);font-weight:400;}
+  .qty-control{display:flex;align-items:center;gap:8px;}
+  .qty-control button{
+    width:30px;height:30px;border-radius:8px;border:1.5px solid var(--green);
+    background:#fff;color:var(--green-deep);font-size:16px;font-weight:700;cursor:pointer;
+  }
+  .qty-control button:active{background:var(--green-soft);}
+  .qty-control input{
+    width:44px;text-align:center;border:1.5px solid #e2d6ae;border-radius:8px;
+    padding:5px 2px;font-size:14px;font-weight:600;
+  }
+
+  .booth-row{
+    display:flex;align-items:flex-start;gap:10px;
+    padding:14px 16px;border-radius:12px;background:#FBF0DC;border:1.5px dashed var(--gold);
+    margin-bottom:4px;
+  }
+  .booth-row input{margin-top:3px;width:17px;height:17px;accent-color:var(--maroon);}
+  .booth-row .btxt{font-size:13px;color:var(--text);}
+  .booth-row .btxt small{display:block;color:var(--muted);margin-top:3px;}
+
+  .summary-line{
+    display:flex;justify-content:space-between;
+    font-size:13.5px;padding:7px 0;border-bottom:1px dotted #e2d6ae;
+  }
+  .summary-line.total{
+    border-bottom:none;border-top:2px solid var(--green-deep);
+    margin-top:8px;padding-top:12px;font-size:17px;font-weight:700;color:var(--green-deep);
+  }
+
+  .btn{
+    display:block;width:100%;text-align:center;
+    padding:14px 16px;border-radius:12px;border:none;
+    font-family:'Poppins',sans-serif;font-weight:700;font-size:15px;
+    cursor:pointer;transition:transform .1s, opacity .15s;
+    text-decoration:none;
+  }
+  .btn:active{transform:scale(.98);}
+  .btn-primary{background:var(--green-deep);color:#fff;}
+  .btn-primary:disabled{opacity:.4;cursor:not-allowed;}
+  .btn-gold{background:var(--gold);color:#3a2c00;}
+  .btn-maroon{background:var(--maroon);color:#fff;}
+  .btn-outline{background:transparent;color:var(--green-deep);border:2px solid var(--green-deep);}
+  .btn-wa{background:#25D366;color:#06301b;}
+
+  .hidden{display:none !important;}
+
+  .booking-badge{
+    display:inline-block;background:var(--maroon);color:#fff;
+    font-weight:700;font-size:13px;padding:5px 12px;border-radius:999px;
+    letter-spacing:.03em;
+  }
+
+  .qr-wrap{
+    display:flex;flex-direction:column;align-items:center;gap:10px;
+    padding:18px 0 6px;
+  }
+  #qrcode{padding:10px;background:#fff;border-radius:12px;border:1.5px solid #e2d6ae;}
+  .upi-id{
+    font-size:13px;color:var(--muted);text-align:center;
+  }
+  .upi-id b{color:var(--text);}
+
+  .warn-box{
+    font-size:12px;color:#6a4b12;background:#FFF3D6;border:1px solid var(--gold-soft);
+    padding:10px 12px;border-radius:10px;margin-top:12px;line-height:1.5;
+  }
+
+  .receipt-card{
+    width:100%;max-width:420px;margin:0 auto;
+    background:#fffdf6;border:2px solid var(--green-deep);border-radius:14px;
+    padding:22px;font-family:'Poppins',sans-serif;
+  }
+  .receipt-card .rh{text-align:center;margin-bottom:14px;}
+  .receipt-card .rh .brand{font-family:'Playfair Display',serif;font-weight:800;color:var(--green-deep);font-size:20px;}
+  .receipt-card .rh .tag{font-size:11px;color:var(--muted);letter-spacing:.1em;text-transform:uppercase;}
+  .receipt-row{display:flex;justify-content:space-between;font-size:12.5px;padding:5px 0;border-bottom:1px dotted #d8c98e;}
+  .receipt-total{display:flex;justify-content:space-between;font-size:16px;font-weight:700;color:var(--green-deep);padding-top:10px;margin-top:6px;border-top:2px solid var(--green-deep);}
+  .receipt-note{font-size:10.5px;color:var(--muted);text-align:center;margin-top:14px;line-height:1.5;}
+
+  .foot{
+    text-align:center;margin-top:22px;font-size:11.5px;color:var(--muted);
+  }
+  .foot a{color:var(--green-deep);font-weight:600;text-decoration:none;}
+
+  @media (max-width:420px){
+    .grid2{grid-template-columns:1fr;}
+  }
+</style>
+
+<div class="fraby-root">
+
+  <div class="top-banner">
+    <div class="eyebrow">Cafe Fraby</div>
+    <h1>Onam Sadhya Booking</h1>
+    <p>A feast of tradition · reserve your leaf for 25 &amp; 26 August 2026</p>
+    <div class="pookalam"><span></span><span></span><span></span><span></span><span></span></div>
+  </div>
+
+  <div class="stepper">
+    <div class="step-dot active" id="dot1">1</div>
+    <div class="step-line" id="line1"></div>
+    <div class="step-dot" id="dot2">2</div>
+    <div class="step-line" id="line2"></div>
+    <div class="step-dot" id="dot3">3</div>
+  </div>
+
+  <!-- STEP 1: DETAILS -->
+  <div id="step1">
+    <div class="card">
+      <h2>Your details</h2>
+      <p class="sub">We'll send your receipt confirmation to this WhatsApp number.</p>
+      <div class="grid2">
+        <div class="field">
+          <label>Full name</label>
+          <input type="text" id="custName" placeholder="Enter your name">
+        </div>
+        <div class="field">
+          <label>WhatsApp number</label>
+          <input type="tel" id="custPhone" placeholder="10-digit mobile number">
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Select booking date(s)</h2>
+      <p class="sub">You can book for one day or both days.</p>
+
+      <div class="date-option" data-date="2026-08-25">
+        <label class="date-head">
+          <input type="checkbox" class="date-check" data-date="25 August 2026">
+          <span>
+            <span class="dname">25 August 2026</span><br>
+            <span class="dday">Tuesday · Onam Sadhya Day 1</span>
+          </span>
+        </label>
+        <div class="date-body">
+          <div class="qty-row">
+            <div class="qlabel"><b>Dine-In</b><small>Served on banana leaf · ₹499 / person</small></div>
+            <div class="qty-control">
+              <button type="button" class="dec" data-target="d25-din">−</button>
+              <input type="text" id="d25-din" value="0" readonly>
+              <button type="button" class="inc" data-target="d25-din">+</button>
+            </div>
+          </div>
+          <div class="qty-row">
+            <div class="qlabel"><b>Take-Away</b><small>Packed box · ₹699 / box</small></div>
+            <div class="qty-control">
+              <button type="button" class="dec" data-target="d25-tak">−</button>
+              <input type="text" id="d25-tak" value="0" readonly>
+              <button type="button" class="inc" data-target="d25-tak">+</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="date-option" data-date="2026-08-26">
+        <label class="date-head">
+          <input type="checkbox" class="date-check" data-date="26 August 2026">
+          <span>
+            <span class="dname">26 August 2026</span><br>
+            <span class="dday">Wednesday · Onam Sadhya Day 2</span>
+          </span>
+        </label>
+        <div class="date-body">
+          <div class="qty-row">
+            <div class="qlabel"><b>Dine-In</b><small>Served on banana leaf · ₹499 / person</small></div>
+            <div class="qty-control">
+              <button type="button" class="dec" data-target="d26-din">−</button>
+              <input type="text" id="d26-din" value="0" readonly>
+              <button type="button" class="inc" data-target="d26-din">+</button>
+            </div>
+          </div>
+          <div class="qty-row">
+            <div class="qlabel"><b>Take-Away</b><small>Packed box · ₹699 / box</small></div>
+            <div class="qty-control">
+              <button type="button" class="dec" data-target="d26-tak">−</button>
+              <input type="text" id="d26-tak" value="0" readonly>
+              <button type="button" class="inc" data-target="d26-tak">+</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="booth-row">
+        <input type="checkbox" id="boothReq">
+        <div class="btxt">
+          Reserve a booth / private seating area
+          <small>Optional — our team will confirm booth availability and pricing with you on WhatsApp after booking.</small>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Special requests</h2>
+      <p class="sub">Optional — allergies, extra papadam, timing preference, etc.</p>
+      <textarea id="notes" rows="2" placeholder="Anything we should know?"></textarea>
+    </div>
+
+    <div class="card" id="summaryCard">
+      <h2>Order summary</h2>
+      <div id="summaryLines"><p class="sub" style="margin:0;">Select a date to see your total.</p></div>
+      <div class="summary-line total hidden" id="totalLine">
+        <span>Total payable</span><span id="totalAmt">₹0</span>
+      </div>
+    </div>
+
+    <button class="btn btn-primary" id="toPayBtn" disabled>Continue to payment</button>
+  </div>
+
+  <!-- STEP 2: PAYMENT -->
+  <div id="step2" class="hidden">
+    <div class="card">
+      <h2>Pay via UPI</h2>
+      <p class="sub">Booking ref <span class="booking-badge" id="bookingRefTag"></span></p>
+
+      <div class="qr-wrap">
+        <div id="qrcode"></div>
+        <div class="upi-id">Scan with any UPI app, or tap the button below<br>Pay to <b>Sparas1058@fbl</b></div>
+        <a href="#" id="upiPayBtn" class="btn btn-gold" style="max-width:280px;">Pay ₹<span id="payAmt">0</span> now</a>
+      </div>
+
+      <div class="warn-box">
+        A browser can't automatically detect that a UPI payment has gone through — only your bank / UPI app can confirm that. Please complete the payment first, then tap the button below to confirm.
+      </div>
+
+      <button class="btn btn-outline" style="margin-top:14px;" id="backToStep1">← Edit booking</button>
+      <button class="btn btn-primary" style="margin-top:10px;" id="paidBtn">I've completed the payment</button>
+    </div>
+  </div>
+
+  <!-- STEP 3: RECEIPT -->
+  <div id="step3" class="hidden">
+    <div class="card">
+      <h2>Booking confirmed</h2>
+      <p class="sub">Download your receipt and send your payment confirmation on WhatsApp — our team verifies each payment manually and will confirm your table.</p>
+
+      <div class="receipt-card" id="receiptCard">
+        <div class="rh">
+          <div class="brand">Cafe Fraby</div>
+          <div class="tag">Onam Sadhya Booking Receipt</div>
+        </div>
+        <div class="receipt-row"><span>Booking No.</span><span id="rBookingNo"></span></div>
+        <div class="receipt-row"><span>Name</span><span id="rName"></span></div>
+        <div class="receipt-row"><span>WhatsApp No.</span><span id="rPhone"></span></div>
+        <div class="receipt-row"><span>Booth requested</span><span id="rBooth"></span></div>
+        <div id="rDateLines"></div>
+        <div class="receipt-total"><span>Total Paid</span><span id="rTotal"></span></div>
+        <div class="receipt-note">Paid via UPI to Sparas1058@fbl · Show this receipt or your booking number at pickup / seating.<br>Payment is verified manually by Cafe Fraby staff.</div>
+      </div>
+
+      <button class="btn btn-gold" style="margin-top:18px;" id="downloadBtn">Download booking receipt</button>
+      <a href="#" class="btn btn-wa" style="margin-top:10px;" id="waBtn" target="_blank" rel="noopener">Send payment confirmation on WhatsApp</a>
+      <p class="warn-box" style="margin-top:12px;">This opens WhatsApp with your booking details pre-filled to <b>+91 90488 80669</b> — tap Send inside WhatsApp to notify Cafe Fraby. Sending can't happen automatically for privacy/security reasons; this last tap is yours.</p>
+
+      <button class="btn btn-outline" style="margin-top:14px;" id="newBookingBtn">Make another booking</button>
+    </div>
+  </div>
+
+  <div class="foot">Cafe Fraby · Onam Sadhya 2026 · <a href="tel:+919048880669">+91 90488 80669</a> · cafefraby.com</div>
+</div>
+
+<script>
+(function(){
+  const PRICE = { din: 499, tak: 699 };
+  const dates = [
+    { key:'25', label:'25 August 2026', din:'d25-din', tak:'d25-tak' },
+    { key:'26', label:'26 August 2026', din:'d26-din', tak:'d26-tak' }
+  ];
+
+  // qty +/-
+  document.querySelectorAll('.inc,.dec').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      const id = btn.dataset.target;
+      const inp = document.getElementById(id);
+      let v = parseInt(inp.value||'0',10);
+      v = btn.classList.contains('inc') ? v+1 : Math.max(0,v-1);
+      inp.value = v;
+      updateSummary();
+    });
+  });
+
+  // date checkboxes
+  document.querySelectorAll('.date-check').forEach(cb=>{
+    cb.addEventListener('change', ()=>{
+      const wrap = cb.closest('.date-option');
+      wrap.classList.toggle('checked', cb.checked);
+      if(!cb.checked){
+        const dateObj = dates.find(d=> wrap.dataset.date.includes(d.key));
+        document.getElementById(dateObj.din).value = 0;
+        document.getElementById(dateObj.tak).value = 0;
+      }
+      updateSummary();
+    });
+  });
+
+  function updateSummary(){
+    let lines = [];
+    let total = 0;
+    dates.forEach(d=>{
+      const din = parseInt(document.getElementById(d.din).value||'0',10);
+      const tak = parseInt(document.getElementById(d.tak).value||'0',10);
+      if(din>0 || tak>0){
+        if(din>0){
+          const amt = din*PRICE.din;
+          total += amt;
+          lines.push(`<div class="summary-line"><span>${d.label} — Dine-In × ${din}</span><span>₹${amt}</span></div>`);
+        }
+        if(tak>0){
+          const amt = tak*PRICE.tak;
+          total += amt;
+          lines.push(`<div class="summary-line"><span>${d.label} — Take-Away × ${tak}</span><span>₹${amt}</span></div>`);
+        }
+      }
+    });
+    const boothReq = document.getElementById('boothReq').checked;
+    if(boothReq){
+      lines.push(`<div class="summary-line"><span>Booth / private seating</span><span>To be confirmed</span></div>`);
+    }
+    const summaryLines = document.getElementById('summaryLines');
+    const totalLine = document.getElementById('totalLine');
+    if(lines.length===0){
+      summaryLines.innerHTML = '<p class="sub" style="margin:0;">Select a date to see your total.</p>';
+      totalLine.classList.add('hidden');
+    } else {
+      summaryLines.innerHTML = lines.join('');
+      totalLine.classList.remove('hidden');
+    }
+    document.getElementById('totalAmt').textContent = '₹'+total;
+    document.getElementById('toPayBtn').disabled = total<=0;
+    return total;
+  }
+
+  document.getElementById('boothReq').addEventListener('change', updateSummary);
+
+  function genBookingNo(){
+    const d = new Date();
+    const rand = Math.floor(1000+Math.random()*9000);
+    return 'FRABY-ONAM-'+rand;
+  }
+
+  let bookingData = null;
+
+  document.getElementById('toPayBtn').addEventListener('click', ()=>{
+    const name = document.getElementById('custName').value.trim();
+    const phone = document.getElementById('custPhone').value.trim();
+    if(!name || !phone){
+      alert('Please enter your name and WhatsApp number to continue.');
+      return;
+    }
+    const total = updateSummary();
+    if(total<=0){
+      alert('Please select at least one date and quantity.');
+      return;
+    }
+
+    const orderLines = [];
+    dates.forEach(d=>{
+      const din = parseInt(document.getElementById(d.din).value||'0',10);
+      const tak = parseInt(document.getElementById(d.tak).value||'0',10);
+      if(din>0) orderLines.push({date:d.label, type:'Dine-In', qty:din, rate:PRICE.din, amt:din*PRICE.din});
+      if(tak>0) orderLines.push({date:d.label, type:'Take-Away', qty:tak, rate:PRICE.tak, amt:tak*PRICE.tak});
+    });
+
+    bookingData = {
+      bookingNo: genBookingNo(),
+      name, phone,
+      booth: document.getElementById('boothReq').checked,
+      notes: document.getElementById('notes').value.trim(),
+      lines: orderLines,
+      total
+    };
+
+    document.getElementById('bookingRefTag').textContent = bookingData.bookingNo;
+    document.getElementById('payAmt').textContent = total;
+
+    const upiLink = `upi://pay?pa=Sparas1058@fbl&pn=Cafe%20Fraby&am=${total}&cu=INR&tn=${encodeURIComponent(bookingData.bookingNo)}`;
+    document.getElementById('upiPayBtn').href = upiLink;
+
+    document.getElementById('qrcode').innerHTML = '';
+    new QRCode(document.getElementById('qrcode'), { text: upiLink, width: 190, height: 190, colorDark:'#123821', colorLight:'#ffffff' });
+
+    document.getElementById('step1').classList.add('hidden');
+    document.getElementById('step2').classList.remove('hidden');
+    setStep(2);
+  });
+
+  document.getElementById('backToStep1').addEventListener('click', ()=>{
+    document.getElementById('step2').classList.add('hidden');
+    document.getElementById('step1').classList.remove('hidden');
+    setStep(1);
+  });
+
+  document.getElementById('paidBtn').addEventListener('click', ()=>{
+    if(!confirm('Confirm that you have completed the UPI payment of ₹'+bookingData.total+'? Only confirm after the payment shows as successful in your UPI app.')) return;
+
+    // Fill receipt
+    document.getElementById('rBookingNo').textContent = bookingData.bookingNo;
+    document.getElementById('rName').textContent = bookingData.name;
+    document.getElementById('rPhone').textContent = bookingData.phone;
+    document.getElementById('rBooth').textContent = bookingData.booth ? 'Yes — to be confirmed' : 'No';
+    document.getElementById('rDateLines').innerHTML = bookingData.lines.map(l=>
+      `<div class="receipt-row"><span>${l.date} — ${l.type} × ${l.qty}</span><span>₹${l.amt}</span></div>`
+    ).join('');
+    document.getElementById('rTotal').textContent = '₹'+bookingData.total;
+
+    const waText = `Hi Cafe Fraby, I've made the UPI payment for my Onam Sadhya booking.%0A%0ABooking No: ${bookingData.bookingNo}%0AName: ${bookingData.name}%0AWhatsApp No: ${bookingData.phone}%0A${bookingData.lines.map(l=>`${l.date} - ${l.type} x ${l.qty} (₹${l.amt})`).join('%0A')}%0ABooth requested: ${bookingData.booth ? 'Yes' : 'No'}%0ATotal Paid: ₹${bookingData.total}%0A%0APlease confirm my booking. Thank you!`;
+    document.getElementById('waBtn').href = `https://wa.me/919048880669?text=${waText}`;
+
+    // save to shared storage log (best effort)
+    try{
+      if(window.storage){
+        window.storage.set('booking:'+bookingData.bookingNo, JSON.stringify({...bookingData, ts:Date.now()}), true);
+      }
+    }catch(e){}
+
+    document.getElementById('step2').classList.add('hidden');
+    document.getElementById('step3').classList.remove('hidden');
+    setStep(3);
+  });
+
+  document.getElementById('downloadBtn').addEventListener('click', ()=>{
+    html2canvas(document.getElementById('receiptCard'), {backgroundColor:'#fffdf6', scale:2}).then(canvas=>{
+      const link = document.createElement('a');
+      link.download = (bookingData ? bookingData.bookingNo : 'onam-receipt') + '.png';
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+    });
+  });
+
+  document.getElementById('newBookingBtn').addEventListener('click', ()=>{
+    location.reload();
+  });
+
+  function setStep(n){
+    for(let i=1;i<=3;i++){
+      const dot = document.getElementById('dot'+i);
+      dot.classList.remove('active','done');
+      if(i<n) dot.classList.add('done');
+      if(i===n) dot.classList.add('active');
+    }
+    document.getElementById('line1').classList.toggle('done', n>1);
+    document.getElementById('line2').classList.toggle('done', n>2);
+  }
+
+  updateSummary();
+})();
+</script>
